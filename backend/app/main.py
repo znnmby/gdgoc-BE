@@ -20,7 +20,7 @@ async def http_error(request, exc):
     body = exc.detail if isinstance(exc.detail, dict) else {"message": str(exc.detail), "code": "HTTP_ERROR"}
     return JSONResponse(body, status_code=exc.status_code, headers=exc.headers)
 
-@app.exception_handler(RequestValidationError)
+@app.exception_handler(RequestValidationError)@
 async def validation_error(request, exc):
     return JSONResponse({"message": "Input tidak valid. Periksa tipe, format, dan batas nilai.", "code": "VALIDATION_ERROR", "fields": [".".join(map(str, error["loc"])) for error in exc.errors()]}, status_code=400)
 
